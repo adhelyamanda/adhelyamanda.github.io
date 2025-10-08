@@ -1,0 +1,548 @@
+/* CSS yang sudah ada */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', 'Arial', sans-serif;
+    background: #2c3e50;
+    min-height: 100vh;
+    color: #333;
+    /* Tambahkan padding atas untuk mengimbangi fixed navbar */
+    padding-top: 60px; /* Tinggi navbar sekitar 60px */
+}
+
+/* --- CSS Fixed Navigation Bar --- */
+#navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.98); /* Lebih solid */
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+    z-index: 1000;
+    padding: 0 2rem;
+    height: 60px;
+    display: flex;
+    justify-content: space-between; /* Space between untuk brand dan links */
+    align-items: center;
+}
+
+.nav-brand {
+    display: flex;
+    align-items: center;
+}
+
+.brand-text {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #2c3e50;
+    text-decoration: none;
+    animation: floatingWave 4s ease-in-out infinite;
+    cursor: pointer;
+    display: inline-block;
+}
+
+@keyframes floatingWave {
+    0% {
+        transform: translateY(0px) translateX(0px) rotate(0deg);
+        text-shadow: 0 0 5px rgba(44, 62, 80, 0.3);
+    }
+    25% {
+        transform: translateY(-6px) translateX(2px) rotate(1deg);
+        text-shadow: 0 0 12px rgba(44, 62, 80, 0.5);
+    }
+    50% {
+        transform: translateY(-3px) translateX(-1px) rotate(-0.5deg);
+        text-shadow: 0 0 8px rgba(44, 62, 80, 0.4);
+    }
+    75% {
+        transform: translateY(-8px) translateX(1px) rotate(0.8deg);
+        text-shadow: 0 0 15px rgba(44, 62, 80, 0.6);
+    }
+    100% {
+        transform: translateY(0px) translateX(0px) rotate(0deg);
+        text-shadow: 0 0 5px rgba(44, 62, 80, 0.3);
+    }
+}
+
+.nav-links {
+    display: flex;
+    gap: 2rem;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: #2c3e50;
+    font-weight: 600;
+    padding: 10px 0;
+    transition: color 0.3s, border-bottom 0.3s;
+    position: relative;
+}
+
+.nav-link:hover {
+    color: #34495e;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 3px;
+    background: #2c3e50;
+    transition: width 0.3s ease-out;
+    border-radius: 2px;
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+/* --- Akhir CSS Fixed Navigation Bar --- */
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+header {
+    text-align: center;
+    padding: 4rem 2rem;
+    color: white;
+}
+
+.profile-img {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    border: 6px solid white;
+    object-fit: cover;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    margin-bottom: 1.5rem;
+    transition: transform 0.3s ease;
+}
+
+.profile-img:hover {
+    transform: scale(1.05);
+}
+
+h1 {
+    font-size: 3rem;
+    margin-bottom: 0.5rem;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+}
+
+.subtitle {
+    font-size: 1.3rem;
+    opacity: 0.9;
+    margin-bottom: 2rem;
+}
+
+.social-links {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-top: 2rem;
+}
+
+.social-btn {
+    background: white;
+    color: #2c3e50;
+    padding: 0.8rem 2rem;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.social-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+}
+
+main {
+    background: white;
+    border-radius: 30px 30px 0 0;
+    padding: 3rem 2rem;
+    min-height: 100vh;
+    box-shadow: 0 -10px 30px rgba(0,0,0,0.2);
+}
+
+section {
+    margin-bottom: 4rem;
+}
+
+h2 {
+    font-size: 2.5rem;
+    color: #2c3e50;
+    margin-bottom: 2rem;
+    position: relative;
+    display: inline-block;
+}
+
+h2::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 0;
+    width: 60%;
+    height: 4px;
+    background: #2c3e50;
+    border-radius: 2px;
+}
+
+.about-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+}
+
+.about-content > div:last-child {
+    display: flex;
+    justify-content: center;
+}
+
+.about-text {
+    font-size: 1.3rem;
+    line-height: 1.8;
+    text-align: justify;
+}
+
+.about-img {
+    width: 100%;
+    max-width: 300px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    transition: transform 0.3s ease;
+}
+
+.about-img:hover {
+    transform: scale(1.02);
+}
+
+.education-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.education-item {
+    background: #f8f9fa;
+    padding: 1.5rem;
+    border-radius: 15px;
+    border-left: 5px solid #2c3e50;
+    transition: all 0.3s ease;
+}
+
+.education-item:hover {
+    transform: translateX(10px);
+    box-shadow: 0 5px 20px rgba(44, 62, 80, 0.3);
+}
+
+.education-item h3 {
+    color: #2c3e50;
+    margin-bottom: 0.5rem;
+    font-size: 1.2rem;
+}
+
+.education-item p {
+    color: #555;
+    line-height: 1.6;
+}
+
+.achievements-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.achievement-card {
+    background: #2c3e50;
+    color: white;
+    padding: 2rem;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    transition: all 0.3s ease;
+}
+
+.achievement-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+}
+
+.achievement-card h3 {
+    font-size: 1.4rem;
+    margin-bottom: 1rem;
+    border-bottom: 2px solid rgba(255,255,255,0.3);
+    padding-bottom: 0.5rem;
+}
+
+.achievement-card p {
+    line-height: 1.6;
+    opacity: 0.95;
+}
+
+.achievement-card h3 a {
+    color: white;
+    text-decoration: none;
+}
+
+.achievement-card h3 a:hover {
+    color: white;
+    text-decoration: none;
+}
+
+#certification {
+    position: relative;
+}
+
+/* --- CSS BARU untuk GRID Certification --- */
+.cert-grid-container {
+    padding: 0; /* Menghilangkan padding horizontal yang ada di slider */
+}
+
+.cert-grid {
+    /* Menerapkan Grid Layout */
+    display: grid; 
+    /* Membuat 2 kolom dengan lebar yang sama */
+    grid-template-columns: 1fr 1fr; 
+    /* Jarak antar kotak */
+    gap: 2rem; 
+    /* Menghapus transisi dan transform bekas slider */
+    transition: none; 
+    transform: none;
+    padding: 2rem 0;
+}
+
+.cert-card {
+    background: #2c3e50; 
+    color: white;
+    padding: 3rem 2rem;
+    border-radius: 15px;
+    text-align: center;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+    /* Menghapus properti slider */
+    min-width: auto; 
+    flex-shrink: 0;
+    cursor: default; 
+    
+    /* Menambahkan styling agar kotak terlihat seragam */
+    min-height: 150px; 
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.cert-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.cert-card h3 {
+    font-size: 1.3rem;
+    color: white;
+}
+
+.cert-card h3 a {
+    color: white;
+    text-decoration: none;
+}
+
+.cert-card h3 a:hover {
+    color: white;
+    text-decoration: none;
+}
+
+/* Menyembunyikan tombol slider */
+.slider-btn {
+    display: none;
+}
+/* --- AKHIR CSS BARU --- */
+
+
+/* Contact Section */
+.contact-subtitle {
+    text-align: center;
+    font-size: 1.1rem;
+    color: #666;
+    margin-bottom: 3rem;
+}
+
+.contact-links-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.info-card {
+    background: #2c3e50;
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    padding: 2rem;
+    text-decoration: none;
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.info-card:hover {
+    background: #34495e;
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+}
+
+.info-icon {
+    font-size: 2rem;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: white;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.info-icon img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+}
+
+.instagram .info-icon { color: #E1306C; }
+.linkedin .info-icon { color: #0077B5; }
+.github .info-icon { color: #333; }
+
+.info-text strong {
+    display: block;
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+}
+
+.info-text span {
+    font-size: 1rem;
+    opacity: 0.8;
+}
+
+
+footer {
+    background: #2c3e50;
+    color: white;
+    text-align: center;
+    padding: 2rem;
+    margin-top: 0;
+}
+
+@media (max-width: 768px) {
+    h1 {
+        font-size: 2rem;
+    }
+
+    .subtitle {
+        font-size: 1rem;
+    }
+
+    .about-content {
+        grid-template-columns: 1fr;
+    }
+
+    .social-links {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    h2 {
+        font-size: 2rem;
+    }
+
+    /* Perbaikan Media Query untuk Grid Certification */
+    .cert-grid-container {
+        padding: 0;
+    }
+
+    .cert-grid {
+        grid-template-columns: 1fr; /* Di layar kecil, tampil 1 kolom */
+    }
+    
+    .cert-card {
+        min-width: auto;
+    }
+
+    /* Menghilangkan CSS slider lama yang tidak terpakai */
+    .cert-slider-container {
+        padding: 0;
+    }
+
+    .slider-btn {
+        display: none;
+    }
+    /* Akhir perbaikan Media Query */
+
+
+    .contact-links-grid {
+        grid-template-columns: 1fr;
+    }
+    
+            /* Navigasi mobile */
+            #navbar {
+                height: auto;
+                padding: 10px 1rem;
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .nav-brand {
+                order: 1;
+            }
+            .nav-links {
+                flex-wrap: wrap;
+                gap: 1rem;
+                justify-content: center;
+                order: 2;
+            }
+            .nav-link {
+                font-size: 0.9rem;
+            }
+            .brand-text {
+                font-size: 1.6rem;
+            }
+            body {
+                padding-top: 100px; 
+            }
+    
+    .info-card {
+        padding: 1.5rem;
+        gap: 1rem;
+    }
+    .info-icon {
+        width: 40px;
+        height: 40px;
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+section {
+    animation: fadeInUp 0.8s ease-out;
+}
